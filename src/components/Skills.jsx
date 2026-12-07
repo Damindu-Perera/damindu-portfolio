@@ -1,3 +1,4 @@
+
 import {
   Code2,
   Server,
@@ -5,48 +6,164 @@ import {
   Cpu,
   Wrench,
   Globe,
+  BrainCircuit,
+  TestTube2,
+  Bot,
+  Network,
 } from "lucide-react";
 
 const skillCategories = [
   {
     title: "Frontend Development",
     icon: Globe,
-    skills: ["React", "JavaScript", "Vite", "Tailwind CSS", "HTML", "CSS"],
+    status: "Practical Experience",
+    skills: [
+      "React",
+      "JavaScript",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "HTML",
+      "CSS",
+      "Recharts",
+    ],
   },
   {
     title: "Backend Development",
     icon: Server,
-    skills: ["Node.js", "REST APIs"],
+    status: "Practical Experience",
+    skills: [
+      "Python",
+      "FastAPI",
+      "Node.js",
+      "REST APIs",
+      "MQTT Communication",
+    ],
   },
   {
     title: "Programming Languages",
     icon: Code2,
-    skills: ["JavaScript", "Python", "MicroPython"],
+    status: "Practical Experience",
+    skills: [
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "MicroPython",
+    ],
+  },
+  {
+    title: "AI & Computer Vision",
+    icon: BrainCircuit,
+    status: "Project Experience",
+    skills: [
+      "OpenCV",
+      "MediaPipe",
+      "Hand Tracking",
+      "Gesture Recognition",
+      "NumPy",
+      "Computer Vision",
+    ],
   },
   {
     title: "IoT & Embedded Systems",
     icon: Cpu,
+    status: "Project Experience",
     skills: [
       "Raspberry Pi Pico W",
       "MicroPython",
+      "MQTT",
+      "Mosquitto",
       "Sensors",
-      "IoT Systems",
+      "IoT Data Collection",
     ],
   },
   {
-    title: "Databases & Data",
+    title: "Databases & Data Processing",
     icon: Database,
-    skills: ["InfluxDB", "Time-Series Data", "Data Monitoring"],
+    status: "Practical Experience",
+    skills: [
+      "InfluxDB",
+      "Pandas",
+      "Time-Series Data",
+      "Data Cleaning",
+      "Data Analysis",
+      "Data Visualization",
+    ],
   },
   {
-    title: "Tools & Technologies",
-    icon: Wrench,
-    skills: ["Git", "GitHub", "Linux", "Nginx", "Telegraf"],
+    title: "Testing & Development Tools",
+    icon: TestTube2,
+    status: "Practical Experience",
+    skills: [
+      "Pytest",
+      "Unit Testing",
+      "Git",
+      "GitHub",
+      "Linux",
+      "Nginx",
+      "Telegraf",
+    ],
+  },
+
+  // AI Masterclass learning roadmap
+  {
+    title: "AI & Machine Learning",
+    icon: BrainCircuit,
+    status: "Currently Learning",
+    skills: [
+      "Mathematics for AI",
+      "Programming for AI",
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Deep Learning",
+      "Neural Networks",
+    ],
+  },
+  {
+    title: "Natural Language Processing",
+    icon: Network,
+    status: "Course Learning",
+    skills: [
+      "Natural Language Processing",
+      "TF-IDF",
+      "Cosine Similarity",
+      "Recommendation Engines",
+    ],
+  },
+  {
+    title: "Generative AI & LLMs",
+    icon: Bot,
+    status: "Course Learning",
+    skills: [
+      "Generative AI",
+      "Transformers",
+      "Large Language Models",
+      "Prompt Engineering",
+      "Context Engineering",
+      "Loop Engineering",
+    ],
+  },
+  {
+    title: "Agentic AI Engineering",
+    icon: Cpu,
+    status: "Course Learning",
+    skills: [
+      "AI Workflows",
+      "Retrieval-Augmented Generation (RAG)",
+      "Model Context Protocol (MCP)",
+      "Agent-to-Agent (A2A)",
+      "AI Reasoning",
+      "AI Memory",
+    ],
   },
 ];
 
 function SkillCard({ category, index }) {
   const Icon = category.icon;
+
+  const isLearning =
+    category.status === "Currently Learning" ||
+    category.status === "Course Learning";
 
   return (
     <div
@@ -63,9 +180,25 @@ function SkillCard({ category, index }) {
         </div>
 
         {/* Category title */}
-        <h3 className="mb-4 text-lg font-semibold text-white">
+        <h3 className="mb-3 text-lg font-semibold text-white">
           {category.title}
         </h3>
+
+        {/* Learning status */}
+        <div className="mb-4">
+          <span
+            className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[10px] ${
+              isLearning
+                ? "border-amber-400/20 bg-amber-400/5 text-amber-400"
+                : "border-neon/20 bg-neon/5 text-neon"
+            }`}
+          >
+            {isLearning && (
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-400" />
+            )}
+            {category.status}
+          </span>
+        </div>
 
         {/* Skills */}
         <div className="flex flex-wrap gap-2">
@@ -105,8 +238,9 @@ export default function Skills() {
           </h2>
 
           <p className="max-w-2xl text-lg leading-relaxed text-muted">
-            Technologies and tools I use to build applications, explore
-            new ideas, and solve technical problems.
+            My technical experience, project-based skills, and
+            continuously expanding knowledge in software engineering,
+            artificial intelligence, computer vision, and IoT.
           </p>
         </div>
 
@@ -119,6 +253,29 @@ export default function Skills() {
               index={index}
             />
           ))}
+        </div>
+
+        {/* Learning statement */}
+        <div className="mt-12 rounded-xl border border-neon/20 bg-neon/5 p-6 md:p-8">
+          <div className="flex items-start gap-4">
+            <BrainCircuit
+              size={28}
+              className="mt-1 shrink-0 text-neon"
+            />
+
+            <div>
+              <h3 className="text-xl font-semibold text-white">
+                Always Learning. Always Building.
+              </h3>
+
+              <p className="mt-3 max-w-3xl text-sm leading-7 text-gray-400">
+                Currently expanding my knowledge in Artificial
+                Intelligence, Machine Learning, Deep Learning,
+                Generative AI, and Agentic AI Engineering through
+                structured learning and practical experimentation.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>

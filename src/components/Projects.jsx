@@ -1,3 +1,4 @@
+
 import {
   universityProjects,
   personalProjects,
@@ -18,14 +19,16 @@ function ProjectCard({ project }) {
 
       {/* Project image */}
       <div className="relative aspect-[16/9] overflow-hidden bg-gradient-to-br from-[#0b2419] via-[#07110d] to-[#020605]">
-        <img
-          src={project.image}
-          alt={project.title}
-          className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-          onError={(e) => {
-            e.currentTarget.style.display = "none";
-          }}
-        />
+        {project.image && (
+          <img
+            src={project.image}
+            alt={project.title}
+            className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+            onError={(e) => {
+              e.currentTarget.style.display = "none";
+            }}
+          />
+        )}
 
         <div className="absolute inset-0 bg-gradient-to-t from-[#07110d] via-transparent to-transparent" />
 
@@ -33,6 +36,16 @@ function ProjectCard({ project }) {
         <div className="absolute left-6 top-6 font-mono text-5xl text-neon/10">
           &lt;/&gt;
         </div>
+
+        {/* Currently working status */}
+        {project.status && (
+          <div className="absolute right-5 top-5 z-10">
+            <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-black/80 px-3 py-2 font-mono text-xs text-amber-400 backdrop-blur-md">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-amber-400" />
+              {project.status}
+            </span>
+          </div>
+        )}
 
         {/* Category */}
         <div className="absolute bottom-5 left-5">
@@ -44,6 +57,7 @@ function ProjectCard({ project }) {
 
       {/* Content */}
       <div className="p-6 md:p-8">
+
         <div className="mb-4 flex items-start justify-between gap-4">
           <h3 className="text-2xl font-bold text-white transition group-hover:text-neon">
             {project.title}
@@ -59,7 +73,7 @@ function ProjectCard({ project }) {
           {project.description}
         </p>
 
-        {/* Tech stack */}
+        {/* Technologies */}
         <div className="mb-7 flex flex-wrap gap-2">
           {project.technologies.map((tech) => (
             <span
@@ -73,11 +87,12 @@ function ProjectCard({ project }) {
 
         {/* Project links */}
         <div className="flex flex-wrap items-center gap-5 border-t border-white/5 pt-5">
+
           {project.github && (
             <a
               href={project.github}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-sm text-gray-400 transition hover:text-neon"
             >
               <FaGithub size={17} />
@@ -89,13 +104,14 @@ function ProjectCard({ project }) {
             <a
               href={project.demo}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-sm text-neon transition hover:text-white"
             >
               <ExternalLink size={17} />
               Live Demo
             </a>
           )}
+
         </div>
       </div>
     </article>
@@ -105,8 +121,10 @@ function ProjectCard({ project }) {
 function ProjectGroup({ title, subtitle, icon: Icon, projects, number }) {
   return (
     <div className="mb-20 last:mb-0">
+
       {/* Group heading */}
       <div className="mb-8 flex flex-col gap-4 border-b border-white/5 pb-6 sm:flex-row sm:items-center sm:justify-between">
+
         <div className="flex items-center gap-4">
           <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-neon/20 bg-neon/5">
             <Icon size={26} className="text-neon" />
@@ -154,6 +172,7 @@ export default function Projects() {
       <div className="grid-background pointer-events-none absolute inset-0 opacity-30" />
 
       <div className="relative mx-auto max-w-7xl">
+
         {/* Main heading */}
         <div className="mb-20">
           <p className="mb-4 font-mono text-sm tracking-[0.25em] text-neon">
@@ -200,7 +219,7 @@ export default function Projects() {
           <a
             href="https://github.com/Damindu-Perera"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-sm text-neon transition hover:text-white"
           >
             Explore my GitHub
@@ -208,6 +227,7 @@ export default function Projects() {
             <ArrowUpRight size={16} />
           </a>
         </div>
+
       </div>
     </section>
   );

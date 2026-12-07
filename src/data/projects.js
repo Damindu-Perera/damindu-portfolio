@@ -1,3 +1,4 @@
+
 export const universityProjects = [
   {
     id: 1,
@@ -35,34 +36,59 @@ export const universityProjects = [
 
 export const personalProjects = [
   {
-    id: 1,
-    title: "Crochet Haven",
-    category: "E-Commerce / Web Development",
+    id: "energy-sense-ai",
+    title: "EnergySense AI",
+    category: "AI / IoT / Energy Analytics",
     description:
-      "An e-commerce website concept designed to create a modern and user-friendly shopping experience.",
-    technologies: ["React", "JavaScript", "CSS", "Vite"],
-    image: "/projects/crochet-haven.png",
-    github: "https://github.com/yourusername/Crochet_Haven",
+      "An intelligent energy monitoring and optimization platform currently in development. The system combines IoT data collection, real-time energy monitoring, consumption analytics, and machine learning capabilities. Its planned features include energy consumption forecasting, anomaly detection, peak usage identification, and AI-powered energy-saving recommendations. Currently developing the data pipeline, energy simulator, dashboard, and forecasting foundation.",
+    technologies: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Python",
+      "FastAPI",
+      "MQTT",
+      "Mosquitto",
+      "InfluxDB",
+      "Pytest",
+      "Machine Learning",
+    ],
+    image: "/projects/energy-sense-ai.png",
+    github: "https://github.com/Damindu-Perera/EnergySense-AI",
     demo: "",
+    status: "In Development",
   },
-
   {
     id: "gesture-control-studio",
     title: "Gesture Control Studio",
     category: "Computer Vision",
     description:
-        "A computer vision application that detects hand gestures in real time and uses them to enable gesture-based interaction. Built with Python, OpenCV, and MediaPipe for hand tracking and gesture recognition.",
-    image: "/projects/gesture-control-studio.png",
+      "A computer vision application that detects hand gestures in real time and enables gesture-based interaction. Developed using Python, OpenCV, and MediaPipe for hand tracking and gesture recognition.",
     technologies: [
-        "Python",
-        "OpenCV",
-        "MediaPipe",
-        "Computer Vision",
-        "Real-Time Processing",
+      "Python",
+      "OpenCV",
+      "MediaPipe",
+      "Computer Vision",
+      "Real-Time Processing",
     ],
+    image: "/projects/gesture-control-studio.png",
     github: "https://github.com/Damindu-Perera/Gesture-Control-Studio",
     demo: "",
   },
-
-  
+  {
+    id: "crochet-haven",
+    title: "Crochet Haven",
+    category: "E-Commerce / Web Development",
+    description:
+      "An e-commerce website concept designed to create a modern and user-friendly shopping experience.",
+    technologies: [
+      "React",
+      "JavaScript",
+      "CSS",
+      "Vite",
+    ],
+    image: "/projects/crochet-haven.png",
+    github: "https://github.com/yourusername/Crochet_Haven",
+    demo: "",
+  },
 ];
